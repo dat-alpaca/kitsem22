@@ -1,0 +1,28 @@
+-- (1)
+SELECT * FROM Goods WHERE gname LIKE '______';
+
+-- (2)
+SELECT * FROM Goods WHERE color IS NOT NULL AND color <> '' AND price > 100;
+
+-- (3)
+SELECT sno, SUM(qty) FROM Stock GROUP BY sno HAVING SUM(qty) >= 5;
+
+-- (4)
+SELECT gno, SUM(qty) FROM Stock GROUP BY gno ORDER BY SUM(qty) DESC;
+
+-- (5)
+SELECT Goods.gno, SUM(Goods.price * Stock.qty)
+FROM Goods, Stock
+WHERE Goods.gno = Stock.gno
+GROUP BY Goods.gno
+HAVING SUM(Goods.price * Stock.qty) >= 500
+ORDER BY SUM(Goods.price * Stock.qty) DESC;
+
+-- (6)
+SELECT P1.pname, P1.cname, P2.cname
+FROM Parent P1, Parent P2
+WHERE P1.cname = P2.pname;
+
+-- (7)
+SELECT * FROM Goods
+WHERE color IN (SELECT color FROM Goods WHERE price >= 100 AND price <= 200);
